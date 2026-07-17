@@ -1,8 +1,24 @@
-//
+////
 //  SettingsManager.swift
 //  FitPulse
 //
-//  Created by Apple Orchard on 14/07/2026.
-//
 
 import Foundation
+import SwiftUI
+import Combine
+
+
+final class SettingsManager: ObservableObject {
+
+    static let shared = SettingsManager()
+
+    @AppStorage("darkMode")
+    var darkMode = false
+
+    @AppStorage("soundEnabled")
+    var soundEnabled = true
+
+    @AppStorage("metricUnits")
+    var metricUnits = true
+
+}

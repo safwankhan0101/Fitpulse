@@ -1,8 +1,23 @@
-//
+
+
 //  Achievement.swift
 //  FitPulse
 //
-//  Created by Apple Orchard on 14/07/2026.
-//
 
 import Foundation
+
+struct Achievement: Identifiable {
+
+    let id = UUID()
+
+    let title: String
+
+    let description: String
+
+    let icon: String
+
+    let color: String
+
+    var isUnlocked: Bool
+
+}

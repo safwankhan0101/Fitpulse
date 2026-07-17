@@ -1,18 +1,45 @@
-//
-//  DetailStatCard.swift
-//  FitPulse
-//
-//  Created by Apple Orchard on 12/07/2026.
-//
-
 import SwiftUI
 
 struct DetailStatCard: View {
-    var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-    }
-}
 
+    let title: String
+    let value: String
+    let icon: String
+    let color: Color
+
+    var body: some View {
+
+        HStack {
+
+            Image(systemName: icon)
+                .foregroundStyle(color)
+
+            VStack(alignment: .leading) {
+
+                Text(title)
+                    .font(.caption)
+                    .foregroundStyle(.white)
+                Text(value)
+                    .font(.headline)
+                    .foregroundStyle(.white)
+            }
+
+        }
+        .frame(maxWidth: .infinity)
+        .padding()
+        .background(Color.gray)
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+
+    }
+
+}
 #Preview {
-    DetailStatCard()
+
+    DetailStatCard(
+        title: "Calories",
+        value: "120 kcal",
+        icon: "flame.fill",
+        color: .orange
+    )
+
 }

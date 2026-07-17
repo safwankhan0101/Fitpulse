@@ -1,18 +1,72 @@
-//
 //  PasswordTextField.swift
 //  FitPulse
-//
-//  Created by Apple Orchard on 11/07/2026.
 //
 
 import SwiftUI
 
 struct PasswordTextField: View {
+
+    let title: String
+
+    @Binding var password: String
+
+    @State private var isSecure = true
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        VStack(alignment: .leading, spacing: 8) {
+
+            Text(title)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            HStack {
+
+                Image(systemName: "lock")
+                    .foregroundStyle(.gray)
+
+                if isSecure {
+
+                    SecureField("Password", text: $password)
+
+                } else {
+
+                    TextField("Password", text: $password)
+
+                }
+
+                Button {
+
+                    isSecure.toggle()
+
+                } label: {
+
+                    Image(systemName: isSecure ? "eye.slash" : "eye")
+                        .foregroundStyle(.gray)
+
+                }
+
+            }
+            .padding()
+            .background(Color(.systemBackground))
+            .overlay {
+
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(Color.gray.opacity(0.5), lineWidth: 2)
+
+            }
+
+        }
+
     }
+
 }
 
 #Preview {
-    PasswordTextField()
+
+    PasswordTextField(
+        title: "Password",
+        password: .constant("")
+    )
+
 }

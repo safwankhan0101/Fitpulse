@@ -1,18 +1,55 @@
-//
-//  PrimaryButton.swift
-//  FitPulse
-//
-//  Created by Apple Orchard on 11/07/2026.
-//
+
 
 import SwiftUI
 
 struct PrimaryButton: View {
+
+    let title: String
+
+    var isLoading = false
+
+    var action: () -> Void
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        Button {
+
+            action()
+
+        } label: {
+
+            ZStack {
+
+                RoundedRectangle(cornerRadius: 14)
+                    .fill(Color.green)
+                    .frame(height: 55)
+
+                if isLoading {
+
+                    ProgressView()
+                        .tint(.white)
+
+                } else {
+
+                    Text(title)
+                        .font(.headline)
+                        .foregroundStyle(.white)
+
+                }
+
+            }
+
+        }
+        .disabled(isLoading)
+
     }
+
 }
 
 #Preview {
-    PrimaryButton()
+
+    PrimaryButton(title: "Login") {
+
+    }
+
 }

@@ -1,18 +1,52 @@
-//
+
 //  LogoutConfirmation.swift
 //  FitPulse
-//
-//  Created by Apple Orchard on 14/07/2026.
 //
 
 import SwiftUI
 
 struct LogoutConfirmation: View {
+
+    let logoutAction: () -> Void
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        VStack(spacing: 24) {
+
+            Image(systemName: "rectangle.portrait.and.arrow.right")
+                .font(.system(size: 60))
+                .foregroundStyle(.red)
+
+            Text("Logout?")
+                .font(.title.bold())
+
+            Text("Are you sure you want to logout?")
+                .foregroundStyle(.secondary)
+
+            HStack {
+
+                Button("Cancel") {
+
+                }
+
+                Spacer()
+
+                Button("Logout") {
+
+                    logoutAction()
+
+                }
+                .foregroundStyle(.red)
+
+            }
+
+        }
+        .padding()
+
     }
+
 }
 
 #Preview {
-    LogoutConfirmation()
+    LogoutConfirmation(logoutAction: {})
 }

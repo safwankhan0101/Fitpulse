@@ -1,18 +1,26 @@
 //
-//  NextExerciseView.swift
-//  FitPulse
-//
-//  Created by Apple Orchard on 13/07/2026.
-//
-
 import SwiftUI
 
 struct NextExerciseView: View {
+
+    let title: String
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        Text("Next: \(title)")
+            .font(.headline)
+            .foregroundStyle(.gray)
+
     }
+
 }
 
 #Preview {
-    NextExerciseView()
+
+    NextExerciseView(
+        title: "Dumbbell Press"
+    )
+    .padding()
+    .background(Color.black)
+
 }

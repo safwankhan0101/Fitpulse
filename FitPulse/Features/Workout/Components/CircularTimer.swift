@@ -2,17 +2,51 @@
 //  CircularTimer.swift
 //  FitPulse
 //
-//  Created by Apple Orchard on 13/07/2026.
-//
 
 import SwiftUI
 
 struct CircularTimer: View {
+
+    let progress: Double
+    let time: String
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        ZStack {
+
+            Circle()
+                .stroke(Color.white.opacity(0.12), lineWidth: 18)
+
+            Circle()
+                .trim(from: 0, to: progress)
+                .stroke(
+                    Color.green,
+                    style: StrokeStyle(
+                        lineWidth: 18,
+                        lineCap: .round
+                    )
+                )
+                .rotationEffect(.degrees(-90))
+                .animation(.linear(duration: 1), value: progress)
+
+            Text(time)
+                .font(.system(size: 54, weight: .bold))
+                .foregroundStyle(.white)
+
+        }
+        .frame(width: 260, height: 260)
+
     }
+
 }
 
 #Preview {
-    CircularTimer()
+
+    CircularTimer(
+        progress: 0.65,
+        time: "00:28"
+    )
+    .padding()
+    .background(.black)
+
 }

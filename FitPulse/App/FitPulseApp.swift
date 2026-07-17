@@ -17,12 +17,19 @@ class AppDelegate: NSObject, UIApplicationDelegate {
   }
 }
 
+
 @main
 struct FitPulseApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    init() {
+
+        WorkoutNotificationManager.shared.requestPermission()
+
+    }
+
     var body: some Scene {
         WindowGroup {
-            SplashView()
+            RootView()
         }
     }
 }

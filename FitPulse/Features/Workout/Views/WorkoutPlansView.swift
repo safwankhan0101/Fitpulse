@@ -8,11 +8,46 @@
 import SwiftUI
 
 struct WorkoutPlansView: View {
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        NavigationStack {
+
+            ScrollView {
+
+                LazyVStack(spacing: 16) {
+
+                    ForEach(WorkoutPlanData.plans) { plan in
+
+                        NavigationLink {
+
+                            WorkoutPlanDetailView(plan: plan)
+
+                        } label: {
+
+                            WorkoutPlanCard(plan: plan)
+
+                        }
+                        .buttonStyle(.plain)
+
+                    }
+
+                }
+                .padding()
+
+            }
+            .navigationTitle("Workout Plans")
+
+        }
+
     }
+
 }
 
 #Preview {
+
     WorkoutPlansView()
+
 }
+
+

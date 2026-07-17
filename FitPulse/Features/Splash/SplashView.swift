@@ -8,7 +8,7 @@ import SwiftUI
 struct SplashView: View {
 
     @State private var progress: CGFloat = 0
-    @State private var navigateToOnboarding = false
+   
 
     var body: some View {
 
@@ -63,9 +63,6 @@ struct SplashView: View {
                     }
                     .padding(.bottom, 50)
 
-                    .navigationDestination(isPresented: $navigateToOnboarding) {
-                        OnboardingView()
-                    }
 
                 }
 
@@ -77,12 +74,6 @@ struct SplashView: View {
                 withAnimation(.linear(duration: 2)) {
                     progress = 1
                 }
-
-                // Navigate after animation
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                    navigateToOnboarding = true
-                }
-
             }
 
         }

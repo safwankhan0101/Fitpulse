@@ -1,18 +1,35 @@
-//
-//  CompleteStatCard.swift
-//  FitPulse
-//
-//  Created by Apple Orchard on 13/07/2026.
-//
-
 import SwiftUI
 
 struct CompleteStatCard: View {
+
+    let title: String
+    let value: String
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        HStack {
+
+            Text(title)
+
+            Spacer()
+
+            Text(value)
+                .fontWeight(.bold)
+
+        }
+        .padding()
+        .background(Color.gray.opacity(0.08))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+
     }
+
 }
 
 #Preview {
-    CompleteStatCard()
+
+    CompleteStatCard(
+        title: "Calories",
+        value: "320 kcal"
+    )
+
 }

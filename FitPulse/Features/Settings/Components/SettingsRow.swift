@@ -1,18 +1,45 @@
+
 //
 //  SettingsRow.swift
 //  FitPulse
-//
-//  Created by Apple Orchard on 14/07/2026.
 //
 
 import SwiftUI
 
 struct SettingsRow: View {
+
+    let title: String
+
+    let icon: String
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        HStack {
+
+            Image(systemName: icon)
+                .frame(width: 30)
+                .foregroundStyle(.green)
+
+            Text(title)
+                .font(.headline)
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .foregroundStyle(.gray)
+
+        }
+        .padding(.vertical,12)
+
     }
+
 }
 
 #Preview {
-    SettingsRow()
+
+    SettingsRow(
+        title: "Privacy Policy",
+        icon: "lock.shield.fill"
+    )
+
 }

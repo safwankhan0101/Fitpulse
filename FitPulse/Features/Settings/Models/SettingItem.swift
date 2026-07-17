@@ -1,8 +1,16 @@
-//
+///
 //  SettingItem.swift
 //  FitPulse
 //
-//  Created by Apple Orchard on 14/07/2026.
-//
 
 import Foundation
+
+struct SettingItem: Identifiable {
+
+    let id = UUID()
+
+    let title: String
+
+    let icon: String
+
+}

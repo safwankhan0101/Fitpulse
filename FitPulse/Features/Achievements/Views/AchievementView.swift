@@ -1,18 +1,62 @@
-//
+
 //  AchievementView.swift
 //  FitPulse
-//
-//  Created by Apple Orchard on 14/07/2026.
 //
 
 import SwiftUI
 
 struct AchievementView: View {
+
+    @StateObject
+
+    private var viewModel = AchievementViewModel()
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        ScrollView {
+
+            LazyVStack(
+
+                spacing: 16
+
+            ) {
+
+                ForEach(
+
+                    viewModel.achievements
+
+                ) { achievement in
+
+                    AchievementCard(
+
+                        achievement: achievement
+
+                    )
+
+                }
+
+            }
+            .padding()
+
+        }
+        .navigationTitle("Achievements")
+
+        .onAppear {
+
+            viewModel.loadAchievements()
+
+        }
+
     }
+
 }
 
 #Preview {
-    AchievementView()
+
+    NavigationStack {
+
+        AchievementView()
+
+    }
+
 }

@@ -1,18 +1,61 @@
 //
+//
 //  WorkoutCategoryCard.swift
 //  FitPulse
-//
-//  Created by Apple Orchard on 12/07/2026.
 //
 
 import SwiftUI
 
+
+
 struct WorkoutCategoryCard: View {
+
+    let title: String
+    let isSelected: Bool
+    var action: (() -> Void)? = nil
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        Button {
+
+            action?()
+
+        } label: {
+
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(
+                    isSelected ? .white : .primary
+                )
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
+                .background(
+                    isSelected ?
+                    Color.green :
+                    Color.gray.opacity(0.12)
+                )
+                .clipShape(Capsule())
+
+        }
+
     }
+
 }
 
 #Preview {
-    WorkoutCategoryCard()
+
+    HStack {
+
+        WorkoutCategoryCard(
+            title: "Chest",
+            isSelected: true
+        )
+
+        WorkoutCategoryCard(
+            title: "Back",
+            isSelected: false
+        )
+
+    }
+
 }

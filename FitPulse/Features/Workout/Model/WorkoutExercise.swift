@@ -1,13 +1,9 @@
-//
-//  WorkoutExercise.swift
-//  FitPulse
-//
 
 import Foundation
 
-struct WorkoutExercise: Identifiable, Hashable {
+struct WorkoutExercise: Identifiable, Hashable, Codable {
 
-    let id = UUID()
+    let id: UUID
 
     let name: String
 
@@ -29,30 +25,43 @@ struct WorkoutExercise: Identifiable, Hashable {
 
     let category: WorkoutCategory
 
-}
+    var isFavorite: Bool
 
-enum Difficulty: String, CaseIterable {
+    var sets: Int
 
-    case beginner = "Beginner"
-    case intermediate = "Intermediate"
-    case advanced = "Advanced"
+    var timerPerSet: Int
 
-}
+    init(
+        id: UUID = UUID(),
+        name: String,
+        image: String,
+        bodyPart: String,
+        muscle: String,
+        equipment: String,
+        difficulty: Difficulty,
+        calories: Int,
+        duration: Int,
+        instructions: [String],
+        category: WorkoutCategory,
+        isFavorite: Bool = false,
+        sets: Int,
+        timerPerSet: Int
+    ) {
 
-enum WorkoutCategory: String, CaseIterable, Identifiable {
+        self.id = id
+        self.name = name
+        self.image = image
+        self.bodyPart = bodyPart
+        self.muscle = muscle
+        self.equipment = equipment
+        self.difficulty = difficulty
+        self.calories = calories
+        self.duration = duration
+        self.instructions = instructions
+        self.category = category
+        self.isFavorite = isFavorite
+        self.sets = sets
+        self.timerPerSet = timerPerSet
 
-    case all = "All"
-    case chest = "Chest"
-    case back = "Back"
-    case shoulders = "Shoulders"
-    case biceps = "Biceps"
-    case triceps = "Triceps"
-    case legs = "Legs"
-    case abs = "Abs"
-    case cardio = "Cardio"
-    case yoga = "Yoga"
-    case fullBody = "Full Body"
-
-    var id: String { rawValue }
-
+    }
 }

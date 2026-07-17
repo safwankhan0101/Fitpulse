@@ -5,10 +5,14 @@
 
 import SwiftUI
 
+import SwiftUI
+
 struct OnboardingView: View {
 
+    @AppStorage("hasSeenOnboarding")
+    private var hasSeenOnboarding = false
+
     @State private var currentPage = 0
-    @State private var goToLogin = false
 
     var body: some View {
 
@@ -21,12 +25,12 @@ struct OnboardingView: View {
                     currentPage: $currentPage,
                     onSkip: {
 
-                        goToLogin = true
+                        hasSeenOnboarding = true
 
                     },
                     onFinish: {
 
-                        goToLogin = true
+                        hasSeenOnboarding = true
 
                     }
                 )
@@ -39,11 +43,6 @@ struct OnboardingView: View {
         .navigationBarBackButtonHidden(true)
         .navigationBarHidden(true)
         .background(Color.white)
-        .navigationDestination(isPresented: $goToLogin) {
-
-            LoginView()
-
-        }
 
     }
 

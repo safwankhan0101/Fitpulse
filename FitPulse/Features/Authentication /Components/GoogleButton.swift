@@ -1,18 +1,55 @@
 //
+//
 //  GoogleButton.swift
 //  FitPulse
-//
-//  Created by Apple Orchard on 11/07/2026.
 //
 
 import SwiftUI
 
 struct GoogleButton: View {
+
+    var action: () -> Void
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        Button {
+
+            action()
+
+        } label: {
+
+            HStack(spacing: 10) {
+
+                Image("google")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 24, height: 24)
+
+                Text("Continue with Google")
+                    .font(.headline)
+                    .foregroundStyle(.black)
+
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 55)
+            .background(Color(.systemBackground))
+            .overlay {
+
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(Color.gray.opacity(0.25), lineWidth: 1)
+
+            }
+
+        }
+
     }
+
 }
 
 #Preview {
-    GoogleButton()
+
+    GoogleButton {
+
+    }
+
 }

@@ -1,18 +1,71 @@
 //
-//  MainTabView.swift
-//  FitPulse
-//
-//  Created by Apple Orchard on 12/07/2026.
-//
+
 
 import SwiftUI
 
 struct MainTabView: View {
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        TabView {
+
+            HomeView()
+                .tabItem {
+
+                    Label(
+                        "Home",
+                        systemImage: "house.fill"
+                    )
+
+                }
+
+            WorkoutView()
+                .tabItem {
+
+                    Label(
+                        "Workout",
+                        systemImage: "figure.strengthtraining.traditional"
+                    )
+
+                }
+            WorkoutStatisticsView()
+                .tabItem {
+
+                    Label(
+                        "Stats",
+                        systemImage: "chart.bar.fill"
+                    )
+
+                }
+            NutritionView()
+                .tabItem {
+
+                    Label(
+                        "Nutrition",
+                        systemImage: "leaf.fill"
+                    )
+
+                }            
+
+            ProfileView()
+                .tabItem {
+
+                    Label(
+                        "Profile",
+                        systemImage: "person.fill"
+                    )
+
+                }
+
+        }
+        .tint(.green)
+
     }
+
 }
 
 #Preview {
+
     MainTabView()
+
 }
